@@ -184,7 +184,6 @@ document.querySelector("#todoAddButton").addEventListener("click",()=>{
     .forEach(el=>{
         if(el.value.trim()=='') todoInputs.push('empty');
     });
-    console.log("x",todoInputs);
     if(todoInputs=='') {
         const newToDoObj = {
             id: todoID,
@@ -205,7 +204,6 @@ document.querySelector("#todoAddButton").addEventListener("click",()=>{
         },500);
         dataCheck()
     } else {
-        console.log(todoInputs);
         addedWarningAlert();
     }
 })
