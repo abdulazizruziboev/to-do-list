@@ -50,17 +50,17 @@ function toDoUI(data) {
        });
         document.querySelectorAll(".js-todo-card").forEach(el=>{
             if(el.getAttribute("data-todo-finished")=="true") {
-                el.classList.remove("border-[#0003]");
-                el.classList.add("border-[#ff00b7]");
+                el.classList.remove("border-[#0003]","dark:border-[#666]");
+                el.classList.add("border-[#ff00b7]","dark:border-[#ffa200]");
             } else if(el.getAttribute("data-todo-finished")=="false") {
-                el.classList.remove("border-[#ff00b7]");
-                el.classList.add("border-[#0003]");
+                el.classList.remove("border-[#ff00b7]","dark:border-[#ffa200]");
+                el.classList.add("border-[#0003]","dark:border-[#666]");
             }
             el.addEventListener("dblclick",(evt)=>{
             if(el.getAttribute("data-todo-finished")=="false") {
             evt.target.setAttribute("data-todo-finished","true");
-            evt.target.classList.remove("border-[#0003]");
-            evt.target.classList.add("border-[#ff00b7]");
+            evt.target.classList.remove("border-[#0003]","dark:border-[#666]");
+            evt.target.classList.add("border-[#ff00b7]","dark:border-[#ffa200]");
             let data = JSON.parse(localStorage.getItem("todo-list"));
             let newData=[];
             data.filter((el)=>{
@@ -74,8 +74,8 @@ function toDoUI(data) {
             localStorage.setItem("todo-list",JSON.stringify(newData));
             } else if(el.getAttribute("data-todo-finished")=="true") {
             evt.target.setAttribute("data-todo-finished","false");
-            evt.target.classList.remove("border-[#ff00b7]");
-            evt.target.classList.add("border-[#0003]");
+            evt.target.classList.remove("border-[#ff00b7]","dark:border-[#ffa200]");
+            evt.target.classList.add("border-[#0003]","dark:border-[#666]");
             let data = JSON.parse(localStorage.getItem("todo-list"));
             let newData=[];
             data.filter((el)=>{

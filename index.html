@@ -11,16 +11,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>To-Do List</title>
 </head>
-<body class="bg-[#ddd] h-[100vh] flex items-center justify-center font-[Poppins]">
+<body class="bg-[#ddd] h-[100vh] flex items-center justify-center font-[Poppins] dark:bg-[#444]">
     
     <template id="todoCardTemplate">
-            <div class="js-todo-card border-2 border-[#0003] py-3 px-3 rounded-[22px] shadow-[0px_0px_60px_#0001] flex justify-between transition-all duration-300 hover:border-[#7700ff]">
+            <div class="js-todo-card border-2 border-[#0003] py-3 px-3 rounded-[22px] shadow-[0px_0px_60px_#0001] flex justify-between transition-all duration-300 hover:border-[#7700ff] dark:border-[#666]">
                 <span class="js-todo-finished" hidden></span>
                <div class="flex flex-col max-w-[250px]">
-                 <span class="js-todo-title text-[20px] text-[#7700ff] select-none">
+                 <span class="js-todo-title text-[20px] text-[#7700ff] select-none dark:text-[#ffa200]">
                     ToDo Title
                 </span>
-                <span class="js-todo-text text-[16px] select-none">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
+                <span class="js-todo-text text-[16px] select-none dark:text-[#fff]">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
                </div>
                <div>
                 <div class="flex items-center h-full gap-3">
@@ -85,48 +85,48 @@
         </div>
     </template>
 
-    <div class="min-w-[360px] min-h-[100px] fixed top-0 right-0 flex flex-col gap-3 max-h-[500px] overflow-hidden justify-center items-center" id="deleteAlertBox">
+    <div class="min-w-[300px] md:min-w-[360px] min-h-[100px] fixed top-0 right-0 flex flex-col gap-3 max-h-[500px] overflow-hidden justify-center items-center pointer-events-none z-[calc(Infinity)]" id="deleteAlertBox">
     </div>
 
-    <div class="min-w-[320px] min-h-[100px] fixed top-4 right-0 flex flex-col justify-center items-center z-[calc(Infinity)] flex-col gap-3 overflow-hidden max-h-[500px]" id="addedAlertBox">
+    <div class="min-w-[300px] md:min-w-[320px] min-h-[100px] fixed top-4 right-0 flex flex-col justify-center items-center z-[calc(Infinity)] flex-col gap-3 overflow-hidden max-h-[500px] pointer-events-none" id="addedAlertBox">
     </div>
 
-    <div class="w-full max-w-[768px] h-[700px] flex items-center flex-col rounded-[40px_40px_20px_20px] overflow-hidden border-[#0004] border-1">
-        <div class="w-full h-[125px] flex bg-[#7700ff] border-b-1 flex items-center justify-between px-[30px]">
+    <div class="w-full max-w-[768px] h-full md:h-[700px] flex items-center flex-col md:rounded-[40px_40px_20px_20px] overflow-hidden border-[#0004] border-1">
+        <div class="w-full h-[125px] flex bg-[#7700ff] border-b-1 flex items-center justify-between px-[30px] dark:bg-[#222]">
             <span class="text-white text-[22px] font-[Poppins] pointer-events-none">ToDo List</span>            
-            <label for="add_todo_modal" class="text-[#7700ff]  text-[42px] font-[Poppins] cursor-pointer bg-white p-[0px_17.2px] rounded-full transition-color duration-300 hover:bg-[#9d79c7] tooltip tooltip-left shadow-[0px_0px_60px_#0001] js-add-modal-btn" data-tip="Add ToDo">
+            <label for="add_todo_modal" class="text-[#7700ff]  text-[42px] font-[Poppins] cursor-pointer bg-white p-[0px_17.2px] rounded-full transition-color duration-300 hover:bg-[#9d79c7] tooltip tooltip-left shadow-[0px_0px_60px_#0001] js-add-modal-btn dark:text-[#222]" data-tip="Add ToDo">
                 +
             </label>
         </div>
         <input type="checkbox" id="add_todo_modal" class="modal-toggle" />
         <div class="modal" role="dialog">
-        <div class="modal-box flex  flex-col gap-4">
-            <h3 class="text-lg font-bold">New ToDo</h3>
+        <div class="modal-box flex  flex-col gap-4 dark:bg-[#333]">
+            <h3 class="text-lg font-bold dark:text-white">New ToDo</h3>
             <div class="flex flex-col w-full gap-3">
-                <input type="text" class="js-todo-add-input js-todo-add-title input w-full outline-none focus:border-[#7700ff]" id="todoAddTitle" placeholder="* ToDo title">
-                <input type="text" class="js-todo-add-input js-todo-add-text input w-full outline-none focus:border-[#7700ff]" id="todoAddText" placeholder="* ToDo text">
+                <input type="text" class="js-todo-add-input js-todo-add-title input w-full outline-none focus:border-[#7700ff] dark:bg-transparent dark:text-white dark:border-[white]" id="todoAddTitle" placeholder="* ToDo title">
+                <input type="text" class="js-todo-add-input js-todo-add-text input w-full outline-none focus:border-[#7700ff] dark:bg-transparent dark:text-white dark:border-[white]" id="todoAddText" placeholder="* ToDo text">
             </div>
             <div class="modal-action">
-            <label for="add_todo_modal" class="btn btn-soft btn-secondary js-modal-cancel-btn">Cancel</label>
-            <button class="btn btn-soft btn-primary"  id="todoAddButton">Add ToDo</button>
+            <label for="add_todo_modal" class="btn btn-soft btn-secondary dark:bg-red-700 dark:border-transparent dark:text-white dark:hover:bg-red-400 js-modal-cancel-btn">Cancel</label>
+            <button class="btn btn-soft btn-primary dark:bg-[#3b25c1] dark:border-transparent dark:text-white dark:hover:bg-[#2200ff]"  id="todoAddButton">Add ToDo</button>
             </div>
         </div>
         </div>
         <input type="checkbox" id="edit_todo_modal" class="modal-toggle" />
         <div class="modal" role="dialog">
-        <div class="modal-box flex  flex-col gap-4">
-            <h3 class="text-lg font-bold">Edit ToDo</h3>
+        <div class="modal-box flex  flex-col gap-4 dark:bg-[#333]">
+            <h3 class="text-lg font-bold dark:text-white">Edit ToDo</h3>
             <div class="flex flex-col w-full gap-3">
-                <input type="text" class="js-todo-edit-title input w-full outline-none focus:border-[#7700ff]" placeholder="* ToDo title">
-                <input type="text" class="js-todo-edit-text input w-full outline-none focus:border-[#7700ff]"  placeholder="* ToDo text">
+                <input type="text" class="js-todo-edit-title input w-full outline-none focus:border-[#7700ff] dark:bg-transparent dark:text-white dark:border-[white]" placeholder="* ToDo title">
+                <input type="text" class="js-todo-edit-text input w-full outline-none focus:border-[#7700ff] dark:bg-transparent dark:text-white dark:border-[white]"  placeholder="* ToDo text">
             </div>
             <div class="modal-action">  
-            <label for="edit_todo_modal" class="btn btn-soft btn-secondary js-modal-cancel-btn">Cancel</label>
-            <button class="btn btn-soft btn-primary"  id="todoEditButton">Edit ToDo</button>
+            <label for="edit_todo_modal" class="btn btn-soft btn-secondary dark:bg-red-700 dark:border-transparent dark:text-white dark:hover:bg-red-400 js-modal-cancel-btn">Cancel</label>
+            <button class="btn btn-soft btn-primary dark:bg-[#3b25c1] dark:border-transparent dark:text-white dark:hover:bg-[#2200ff]"  id="todoEditButton">Edit ToDo</button>
             </div>
         </div>
         </div>
-        <div class="w-full h-full bg-[#e3e3e3] flex flex-col gap-5 px-5 py-5 overflow-y-scroll" id="todoListBox">
+        <div class="w-full h-full bg-[#e3e3e3] flex flex-col gap-5 px-5 py-5 overflow-y-scroll dark:bg-[#333] dark:text-white" id="todoListBox">
         </div>
     </div>
 
